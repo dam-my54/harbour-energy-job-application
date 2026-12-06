@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harbour Energy - Job Application</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5f7;
+  color: #243746;
+}
+
+.container {
+  max-width: 850px;
+  margin: 25px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+.header {
+  text-align: center;
+  border-bottom: 3px solid #006b5b;
+  padding-bottom: 18px;
+}
+
+.logo {
+  color: #006b5b;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.header h2 {
+  margin-bottom: 5px;
+  color: #183b4b;
+}
+
+.header p {
+  color: #666;
+}
+
+.section {
+  margin-top: 25px;
+}
+
+.section-title {
+  background: #006b5b;
+  color: white;
+  padding: 12px;
+  font-size: 17px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5dc;
+  border-radius: 4px;
+  font-size: 15px;
+  background: white;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input[type="file"] {
+  padding: 8px;
+}
+
+.note {
+  font-size: 12px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.signature {
+  border: 1px solid #cbd5dc;
+  width: 100%;
+  height: 160px;
+  border-radius: 4px;
+  touch-action: none;
+  background: #fff;
+}
+
+.clear-btn {
+  background: #777;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: #006b5b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.contact {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #555;
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin: 10px;
+    padding: 15px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+  <div class="logo">HARBOUR ENERGY</div>
+  <h2>JOB APPLICATION FORM</h2>
+  <p>Please complete all required fields accurately.</p>
+</div>
+
+<form id="applicationForm">
+
+<div class="section">
+<div class="section-title">PERSONAL INFORMATION</div>
+
+<div class="grid">
+
+<div class="field">
+<label>First Name *</label>
+<input name="firstName" required>
+</div>
+
+<div class="field">
+<label>Last Name *</label>
+<input name="lastName" required>
+</div>
+
+<div class="field">
+<label>Middle Name</label>
+<input name="middleName">
+</div>
+
+<div class="field">
+<label>Date of Birth *</label>
+<input type="date" name="dateOfBirth" required>
+</div>
+
+<div class="field">
+<label>Gender *</label>
+<select name="gender" required>
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Prefer not to say</option>
+</select>
+</div>
+
+<div class="field">
+<label>Nationality *</label>
+<input name="nationality" required>
+</div>
+
+<div class="field">
+<label>Phone Number *</label>
+<input type="tel" name="phone" required>
+</div>
+
+<div class="field">
+<label>Email Address *</label>
+<input type="email" name="email" required>
+</div>
+
+<div class="field full">
+<label>Residential Address *</label>
+<textarea name="address" required></textarea>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">EDUCATIONAL QUALIFICATIONS</div>
+
+<div class="grid">
+
+<div class="field">
+<label>Highest Qualification *</label>
+<select name="qualification" required>
+<option value="">Select</option>
+<option>SSCE</option>
+<option>OND</option>
+<option>HND</option>
+<option>Bachelor's Degree</option>
+<option>Master's Degree</option>
+<option>PhD</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label>Course of Study *</label>
+<input name="course" required>
+</div>
+
+<div class="field">
+<label>Institution Attended *</label>
+<input name="institution" required>
+</div>
+
+<div class="field">
+<label>Year of Graduation *</label>
+<input type="number" name="graduationYear" required>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">PROFESSIONAL INFORMATION</div>
+
+<div class="grid">
+
+<div class="field">
+<label>Position Applied For *</label>
+<input name="position" required>
+</div>
+
+<div class="field">
+<label>Years of Experience *</label>
+<input type="number" name="experience" min="0" required>
+</div>
+
+<div class="field full">
+<label>Professional Certifications</label>
+<textarea name="certifications"></textarea>
+</div>
+
+<div class="field full">
+<label>Technical Skills</label>
+<textarea name="technicalSkills"></textarea>
+</div>
+
+<div class="field full">
+<label>Previous Industry Experience</label>
+<textarea name="industryExperience"></textarea>
+</div>
+
+<div class="field full">
+<label>Relevant Training</label>
+<textarea name="training"></textarea>
+</div>
+
+<div class="field full">
+<label>Professional Memberships</label>
+<textarea name="memberships"></textarea>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">EMPLOYMENT HISTORY</div>
+
+<div class="grid">
+
+<div class="field">
+<label>Previous Employer</label>
+<input name="previousEmployer">
+</div>
+
+<div class="field">
+<label>Previous Job Title</label>
+<input name="previousJobTitle">
+</div>
+
+<div class="field">
+<label>Employment Start Date</label>
+<input type="date" name="employmentStart">
+</div>
+
+<div class="field">
+<label>Employment End Date</label>
+<input type="date" name="employmentEnd">
+</div>
+
+<div class="field full">
+<label>Responsibilities</label>
+<textarea name="responsibilities"></textarea>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">SUPPORTING DOCUMENTS</div>
+
+<div class="field">
+<label>Curriculum Vitae (CV) *</label>
+<input type="file" name="cv" accept=".pdf,.doc,.docx" required>
+</div>
+
+<div class="field">
+<label>Educational Certificates *</label>
+<input type="file" name="certificates" accept=".pdf,.jpg,.jpeg,.png" required>
+</div>
+
+<div class="field">
+<label>Professional Certificates</label>
+<input type="file" name="professionalCertificates" accept=".pdf,.jpg,.jpeg,.png">
+</div>
+
+<div class="field">
+<label>Other Supporting Documents</label>
+<input type="file" name="otherDocuments" multiple>
+</div>
+
+<div class="field">
+<label>Please tick documents submitted</label>
+<p><input type="checkbox" style="width:auto"> CV</p>
+<p><input type="checkbox" style="width:auto"> Educational Certificates</p>
+<p><input type="checkbox" style="width:auto"> Professional Certificates</p>
+<p><input type="checkbox" style="width:auto"> Other Supporting Documents</p>
+</div>
+
+</div>
+
+<div class="section">
+<div class="section-title">APPLICANT DECLARATION</div>
+
+<p>
+I hereby declare that the information provided in this application
+is true and correct to the best of my knowledge.
+</p>
+
+<div class="field">
+<label>Applicant's Signature *</label>
+<canvas id="signature" class="signature"></canvas>
+<p class="note">Please sign in the box above using your finger.</p>
+<button type="button" class="clear-btn" onclick="clearSignature()">
+Clear Signature
+</button>
+</div>
+
+<div class="field">
+<label>Date *</label>
+<input type="date" name="signatureDate" required>
+</div>
+
+</div>
+
+<button type="submit" class="submit-btn">
+SUBMIT APPLICATION
+</button>
+
+</form>
+
+<div class="contact">
+<p>For enquiries:</p>
+<p>Phone: +447456044908</p>
+<p>Email: Harbour.career@outlook.com</p>
+<p>Website: harbourenergy.com</p>
+</div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("signature");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const data = canvas.toDataURL();
+  canvas.width = rect.width;
+  canvas.height = rect.height;
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#000";
+}
+
+resizeCanvas();
+
+let drawing = false;
+
+function getPosition(e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: e.clientX - rect.left,
+    y: e.clientY - rect.top
+  };
+}
+
+canvas.addEventListener("pointerdown", function(e) {
+  drawing = true;
+  canvas.setPointerCapture(e.pointerId);
+  const pos = getPosition(e);
+  ctx.beginPath();
+  ctx.moveTo(pos.x, pos.y);
+});
+
+canvas.addEventListener("pointermove", function(e) {
+  if (!drawing) return;
+  const pos = getPosition(e);
+  ctx.lineTo(pos.x, pos.y);
+  ctx.stroke();
+});
+
+canvas.addEventListener("pointerup", function() {
+  drawing = false;
+});
+
+canvas.addEventListener("pointercancel", function() {
+  drawing = false;
+});
+
+function clearSignature() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+document.getElementById("applicationForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  alert("The form layout is ready. Application submission will be connected in the next step.");
+});
+</script>
+
+</body>
+  </html>
+  
