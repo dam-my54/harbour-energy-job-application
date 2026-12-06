@@ -1,15 +1,7 @@
-export async function onRequestPost({ request, env }) {
+
+export async function onRequestPost({ request }) {
   try {
     const data = await request.json();
-
-    if (!env.APPS_SCRIPT_URL || !env.SHARED_SECRET) {
-      console.error("Missing Cloudflare environment variables.");
-
-      return Response.json(
-        { success: false, message: "Server configuration missing." },
-        { status: 500 }
-      );
-    }
 
     if (!data.fields || !Array.isArray(data.files)) {
       return Response.json(
@@ -18,51 +10,73 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    const response = await fetch(env.APPS_SCRIPT_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        ...data,
-        secret: env.SHARED_SECRET
-      }),
-      redirect: "follow"
-    });
+    const formData = new FormData();
 
-    const responseText = await response.text();
+    for (const [key, value] of Object.entries(data.fields)) {
+      formData.append(key, String(value));
+    }
 
-    let result;
+    formData.append(
+      "_subject",
+      "New Harbour Energy Job Application"
+    );
 
-    try {
-      result = JSON.parse(responseText);
-    } catch (error) {
-      console.error(
-        "Apps Script returned a non-JSON response:",
-        response.status,
-        responseText.slice(0, 500)
-      );
+    formData.append(
+      "_replyto",
+      data.fields.email || ""
+    );
 
-      return Response.json(
-        {
-          success: false,
-          message: "Google Apps Script returned an invalid response."
-        },
-        { status: 502 }
+    for (const file of data.files) {
+      const binary = atob(file.data);
+      const bytes = new Uint8Array(binary.length);
+
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+
+      const blob = new Blob([bytes], {
+        type: file.mimeType || "application/octet-stream"
+      });
+
+      formData.append("documents", blob, file.name);
+    }
+
+    if (data.signature) {
+      const signatureParts = data.signature.split(",");
+      const signatureBinary = atob(signatureParts[1]);
+      const signatureBytes = new Uint8Array(signatureBinary.length);
+
+      for (let i = 0; i < signatureBinary.length; i++) {
+        signatureBytes[i] = signatureBinary.charCodeAt(i);
+      }
+
+      formData.append(
+        "signature",
+        new Blob([signatureBytes], { type: "image/png" }),
+        "applicant-signature.png"
       );
     }
 
-    if (!response.ok || !result.success) {
-      console.error(
-        "Apps Script processing error:",
-        response.status,
-        result.message || result.error || "Unknown error"
-      );
+    const response = await fetch(
+      "https://formsubmit.app/f/gpgxrrf6v4",
+      {
+        method: "POST",
+        headers: {
+          "Accept": "application/json"
+        },
+        body: formData
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      console.error("FormSubmit error:", result);
 
       return Response.json(
         {
           success: false,
-          message: result.message || result.error || "Application processing failed."
+          message: "FormSubmit could not receive the application."
         },
         { status: 502 }
       );
@@ -74,7 +88,7 @@ export async function onRequestPost({ request, env }) {
     });
 
   } catch (error) {
-    console.error("Cloudflare submission error:", error.message);
+    console.error("Submission error:", error);
 
     return Response.json(
       {
@@ -84,4 +98,4 @@ export async function onRequestPost({ request, env }) {
       { status: 500 }
     );
   }
-        }
+}
