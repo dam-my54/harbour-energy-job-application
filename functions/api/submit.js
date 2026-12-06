@@ -1,9 +1,10 @@
-
 export async function onRequestPost({ request, env }) {
   try {
     const data = await request.json();
 
     if (!env.APPS_SCRIPT_URL || !env.SHARED_SECRET) {
+      console.error("Missing Cloudflare environment variables.");
+
       return Response.json(
         { success: false, message: "Server configuration missing." },
         { status: 500 }
@@ -29,24 +30,58 @@ export async function onRequestPost({ request, env }) {
       redirect: "follow"
     });
 
-    const result = await response.json();
+    const responseText = await response.text();
 
-    if (!result.success) {
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch (error) {
+      console.error(
+        "Apps Script returned a non-JSON response:",
+        response.status,
+        responseText.slice(0, 500)
+      );
+
       return Response.json(
-        { success: false, message: "Application could not be processed." },
+        {
+          success: false,
+          message: "Google Apps Script returned an invalid response."
+        },
+        { status: 502 }
+      );
+    }
+
+    if (!response.ok || !result.success) {
+      console.error(
+        "Apps Script processing error:",
+        response.status,
+        result.message || result.error || "Unknown error"
+      );
+
+      return Response.json(
+        {
+          success: false,
+          message: result.message || result.error || "Application processing failed."
+        },
         { status: 502 }
       );
     }
 
     return Response.json({
       success: true,
-      message: "Application received."
+      message: "Application received successfully."
     });
 
   } catch (error) {
+    console.error("Cloudflare submission error:", error.message);
+
     return Response.json(
-      { success: false, message: "Submission failed. Please try again." },
+      {
+        success: false,
+        message: "Submission failed. Please try again."
+      },
       { status: 500 }
     );
   }
-}
+        }
