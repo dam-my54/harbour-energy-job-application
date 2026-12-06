@@ -469,10 +469,101 @@ function clearSignature() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 }
 
-document.getElementById("applicationForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  alert("The form layout is ready. Application submission will be connected in the next step.");
+
+let signatureDrawn = false;
+
+canvas.addEventListener("pointerdown", function() {
+  signatureDrawn = true;
 });
+
+document.getElementById("applicationForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+
+  if (!signatureDrawn) {
+    alert("Please provide your signature before submitting.");
+    return;
+  }
+
+  const fileInputs = Array.from(form.querySelectorAll('input[type="file"]'));
+  const selectedFiles = fileInputs.flatMap(input => Array.from(input.files || []));
+
+  const totalBytes = selectedFiles.reduce((total, file) => total + file.size, 0);
+
+  if (totalBytes > 5 * 1024 * 1024) {
+    alert("Please keep all uploaded documents below 5 MB in total.");
+    return;
+  }
+
+  const allowedTypes = [
+    "application/pdf",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "image/jpeg",
+    "image/png"
+  ];
+
+  if (selectedFiles.some(file => !allowedTypes.includes(file.type))) {
+    alert("Please upload PDF, Word, JPG or PNG documents only.");
+    return;
+  }
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = "SUBMITTING...";
+
+  try {
+    const fields = {};
+
+    new FormData(form).forEach((value, key) => {
+      if (typeof value === "string") fields[key] = value;
+    });
+
+    const files = await Promise.all(selectedFiles.map(file =>
+      new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => resolve({
+          name: file.name,
+          mimeType: file.type,
+          data: String(reader.result).split(",")[1]
+        });
+
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      })
+    ));
+
+    const response = await fetch("/api/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fields,
+        files,
+        signature: canvas.toDataURL("image/png")
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error("Submission failed.");
+    }
+
+    alert("Thank you. Your application has been submitted successfully.");
+    form.reset();
+    clearSignature();
+    signatureDrawn = false;
+
+  } catch (error) {
+    alert("We could not submit your application. Please try again later.");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "SUBMIT APPLICATION";
+  }
+});
+
 </script>
 
 </body>
